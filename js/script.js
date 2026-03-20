@@ -77,8 +77,9 @@ do {
                 let brancos = parseInt(prompt('Digite o total de brancos: '));
                 let nulos = parseInt(prompt('Digite o total de nulos:'));
                 let validos = parseInt(prompt('Digite o total de validos:'));
+                let totalEleitores = parseInt(prompt('Digite o total de votos:'));
 
-                let totalEleitores = brancos + nulos + validos;
+                
                 brancos = (brancos / totalEleitores) * 100
                 nulos = (nulos / totalEleitores) * 100
                 validos = (validos / totalEleitores) * 100
@@ -255,11 +256,53 @@ do {
 
         case 22:
 
+            {
+                let horasTrabalhadas = parseInt(prompt('Digite as horas trabalhadas:'));
+                let salarioHora = parseFloat(prompt('Digite o salario por hora'));
+
+                let salario;
+
+                if(horasTrabalhadas > 160){
+                    salario = (horasTrabalhadas * salarioHora) + ((horasTrabalhadas - 160) * (salarioHora*0.5));
+                }else{
+                    salario = horasTrabalhadas * salarioHora;
+                }
+
+                alert(`O salario do funcionario é ${salario}`);
+
+            }
+            break;
+
+        case 23:
+            alert('Não esta lendo a altura, este é o erro do codigo');
+            break;
+
+        case 24:
+            {
+                let salarioFixo = parseFloat(prompt("Digite o salario fixo:"));
+                let valorVendas = parseFloat(prompt("Digite o valor de vendas:"));
+
+                let salario;
+
+                if(valorVendas > 1500){
+
+                    
+                    salario = salarioFixo + ((valorVendas-(valorVendas - 1500))*0.03) +((valorVendas - 1500) * 0.05);
+                }else{
+                    salario = salarioFixo + (valorVendas * 0.03);
+                }
+
+                alert(`O salrio do funcionario com a comisssão é de ${salario}`);
+            }
+
+            break;
         case 99:
             alert('voce saiu');
             tf = false;
             break;
+
         default:
-            alert('Exercicio não encontrado!!')
+            alert('Exercicio não encontrado!!');
+            break;
     }
-} while (tf)
+}while(tf)
